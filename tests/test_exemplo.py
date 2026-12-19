@@ -4,7 +4,9 @@
 def test_health(client):
     r = client.get("/health")
     assert r.status_code == 200
-    assert r.json()["status"] == "ok"
+    corpo = r.json()
+    assert corpo["status"] == "ok"
+    assert corpo["versao"] == "1.3.0"
 
 
 def test_cotacao_truck_sem_adicionais(client):
